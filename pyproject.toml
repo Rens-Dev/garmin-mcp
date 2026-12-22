@@ -1,0 +1,33 @@
+[project]
+name = "garmin-mcp"
+version = "0.1.0"
+description = "MCP server for Garmin Connect: workouts, calendar, activities, strength sets and uploads"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Rens-Dev" }]
+requires-python = ">=3.12"
+dependencies = [
+    "curl-cffi>=0.17.1",
+    "fastmcp>=4.2.10,<5",
+    "garminconnect>=0.3.22",
+    "keyring>=25.7.0",
+]
+
+[project.urls]
+Repository = "https://github.com/Rens-Dev/garmin-mcp"
+
+[build-system]
+requires = ["uv_build>=0.11.23,<0.12.0"]
+build-backend = "uv_build"
+
+[project.scripts]
+garmin-mcp = "garmin_mcp.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
